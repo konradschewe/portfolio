@@ -80,7 +80,7 @@
 
 ## 12. GitHub Pages Deployment
 
-- [ ] 12.1 Push `index.html`, `style.css`, `main.js`, `portrait.png`, and `CNAME` to the `main` branch — verify all five files appear in the GitHub repository
+- [x] 12.1 Push `index.html`, `style.css`, `main.js`, `portrait.png`, and `CNAME` to the `main` branch — verify all five files appear in the GitHub repository
 - [ ] 12.2 Enable GitHub Pages for the repo (Settings → Pages → Source: Deploy from branch `main`, folder `/`) — verify GitHub Actions shows a successful pages deployment
 - [ ] 12.3 Visit `https://konrad-schewe.de` and verify the site loads, all sections are reachable via nav, and no console errors appear
 
