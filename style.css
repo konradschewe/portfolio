@@ -408,7 +408,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
    ============================================================ */
 .skills__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 3rem;
 }
 
@@ -814,7 +814,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     margin: 0 auto;
   }
   .skills__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
   }
 }
@@ -860,6 +860,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
   .about__detail {
     grid-template-columns: 6rem 1fr;
+  }
+
+  .skills__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .timeline { padding-left: 1rem; }
