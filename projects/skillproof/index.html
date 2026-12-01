@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skillproof — AI Skill Adoption Evaluator | Konrad Schewe</title>
+  <meta name="description" content="Skillproof verifies whether a codebase actually follows your team's AI-agent skills — using a cost-efficient two-agent LLM pipeline with Sonnet and Haiku.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+  <!-- ======= Navigation ======= -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav__container">
+      <a href="../../" class="nav__logo">KS</a>
+      <ul class="nav__links" id="navLinks" role="list">
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#portfolio">Portfolio</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <button
+        class="nav__hamburger"
+        id="hamburger"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======= Project Hero ======= -->
+  <section class="project-hero">
+    <div class="container">
+      <a href="../../#portfolio" class="back-link">← Portfolio</a>
+      <span class="project-hero__tag">CLI · AI Agents · Open Source</span>
+      <h1 class="project-hero__title">Skillproof</h1>
+      <p class="project-hero__tagline">Coding agents don't guarantee that the code they write follows your team's practices. Skillproof verifies this automatically — using a cost-efficient two-agent LLM pipeline.</p>
+      <div class="project-hero__actions">
+        <a href="https://github.com/konradschewe/skillproof" target="_blank" rel="noopener noreferrer" class="btn btn--primary">GitHub ↗</a>
+        <a href="https://github.com/konradschewe/skillproof-action" target="_blank" rel="noopener noreferrer" class="btn btn--outline">GitHub Action ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Banner ======= -->
+  <div class="project-banner">
+    <div class="container">
+      <img
+        src="../../skillproof-hero.png"
+        alt="Skillproof skill adoption report showing adopted, partial and missing skills"
+        class="project-banner__img"
+        data-aos="fade-up"
+      >
+    </div>
+  </div>
+
+  <!-- ======= Body ======= -->
+  <main class="project-body">
+    <div class="container">
+      <div class="project-body__grid">
+
+        <!-- Main content -->
+        <div class="project-content__main">
+
+          <section class="project-section" data-aos="fade-up">
+            <h2>Overview</h2>
+            <p>Teams adopt coding agents to implement services, integrate APIs, and follow internal standards. But an agent that looked like it followed a skill isn't the same as one that did. The gap between "the agent was given a skill" and "the codebase actually implements it" is invisible without tooling.</p>
+            <p>Skillproof closes that gap. It reads SKILL.md files and evaluates whether the codebase actually implements the practices they describe — producing a structured verdict per skill: <em>adopted</em>, <em>divergent</em>, <em>partial</em>, or <em>missing</em>, with evidence and reasoning attached.</p>
+            <p>It runs locally before a code review, in CI on every push, or on a schedule. Results are cached, so only skills that changed since the last run are re-evaluated. Reports can be published to GitHub Pages as a persistent adoption dashboard.</p>
+          </section>
+
+          <section class="project-section" data-aos="fade-up">
+            <h2>Architecture: a cost-efficient multi-agent system</h2>
+            <p>The core of Skillproof is a two-agent pipeline designed around a fundamental insight: reasoning and retrieval are different tasks that warrant different models.</p>
+
+            <div class="project-arch-diagram">
+              <pre>
+SKILL.md
+    │
+    ▼
+┌─────────────────────────────────────┐
+│  Evaluator  (claude-sonnet)         │
+│                                     │
+│  Reads the skill. Decides what      │
+│  to look for. Formulates 1–3        │
+│  targeted questions.                │
+│                                     │
+│  Produces a structured verdict:     │
+│  status + reasoning + evidence.     │
+└──────────────┬──────────────────────┘
+               │  targeted queries
+               ▼
+┌─────────────────────────────────────┐
+│  Explorer   (claude-haiku)          │
+│                                     │
+│  Navigates the repository using     │
+│  filesystem tools: read_file,       │
+│  list_directory, grep_files.        │
+│                                     │
+│  Answers specific questions about   │
+│  what the code actually does.       │
+└─────────────────────────────────────┘</pre>
+            </div>
+
+            <p>Roughly 80% of file-reading tokens flow through Haiku, which costs a fraction of Sonnet. Evaluating 5 skills against a real codebase costs around <strong>$0.06 per skill</strong> in practice.</p>
+            <p>This pattern — an expensive orchestrator delegating mechanical subtasks to a cheaper worker agent — is a reusable architecture for cost-efficient agentic systems.</p>
+          </section>
+
+          <section class="project-section" data-aos="fade-up">
+            <h2>Key Technical Decisions</h2>
+            <div class="project-decision">
+              <h4>Structured output from the Evaluator</h4>
+              <p>The Evaluator returns a typed JSON verdict: <code>{ status, reasoning, evidence[] }</code>. This makes output predictable and composable — downstream formatters (Markdown, HTML, JSON) consume the same schema regardless of which skill was evaluated.</p>
+            </div>
+            <div class="project-decision">
+              <h4>Cache by content hash, not by time</h4>
+              <p>Results are cached keyed on <code>(skill directory hash × repo HEAD commit SHA)</code>. A cached result is reused only when neither the skill nor the codebase has changed. No manual cache invalidation needed — a code change automatically triggers a re-evaluation of only the affected skills.</p>
+            </div>
+            <div class="project-decision">
+              <h4>Multi-provider support</h4>
+              <p>Ships with two providers: Anthropic (default) and SAP AI Core. Both use the same model tier mapping (Sonnet as evaluator, Haiku as explorer). Provider selection is a single config flag with no changes to evaluation logic.</p>
+            </div>
+            <div class="project-decision">
+              <h4>GitHub Action with Pages publishing</h4>
+              <p>The companion GitHub Action wraps the CLI, handles provider authentication, integrates with the Actions step summary, and optionally publishes a standalone HTML report to GitHub Pages. Uses <code>actions/cache</code> to persist the evaluation cache across runs.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="project-sidebar" data-aos="fade-left">
+
+          <div class="project-meta-card">
+            <p class="project-meta-card__title">Project info</p>
+            <dl>
+              <div class="project-meta-row">
+                <dt>Type</dt>
+                <dd>Open source CLI tool</dd>
+              </div>
+              <div class="project-meta-row">
+                <dt>Released</dt>
+                <dd>September 2026</dd>
+              </div>
+              <div class="project-meta-row">
+                <dt>Avg. cost</dt>
+                <dd>~$0.06 / skill</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="project-meta-card">
+            <p class="project-meta-card__title">Tech Stack</p>
+            <div class="project-meta-tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">Claude API</span>
+              <span class="tag">AI Agents</span>
+              <span class="tag">CLI</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">CI/CD</span>
+            </div>
+          </div>
+
+          <div>
+            <a href="https://github.com/konradschewe/skillproof" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+              <span>CLI — konradschewe/skillproof</span>
+              <span>↗</span>
+            </a>
+            <a href="https://github.com/konradschewe/skillproof-action" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+              <span>GitHub Action</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <div id="impressum" class="impressum">
+        <h4 class="impressum__heading">Impressum</h4>
+        <p class="impressum__text" lang="de">
+          Angaben gem. § 5 TMG: Konrad Schewe, Karlsruhe, Germany<br>
+          E-Mail: <a href="mailto:konrad.schewe@outlook.de">konrad.schewe@outlook.de</a>
+        </p>
+      </div>
+      <p class="footer__copy">&copy; <span id="year"></span> Konrad Schewe</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="../../main.js" defer></script>
+
+</body>
+</html>

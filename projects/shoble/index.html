@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shoble — B2B Lead Generation for Shopify | Konrad Schewe</title>
+  <meta name="description" content="Shoble is a production SaaS app that identifies B2B leads from Shopify store traffic using real-time event tracking and behavioral scoring.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+  <!-- ======= Navigation ======= -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav__container">
+      <a href="../../" class="nav__logo">KS</a>
+      <ul class="nav__links" id="navLinks" role="list">
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#portfolio">Portfolio</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <button
+        class="nav__hamburger"
+        id="hamburger"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======= Project Hero ======= -->
+  <section class="project-hero">
+    <div class="container">
+      <a href="../../#portfolio" class="back-link">← Portfolio</a>
+      <span class="project-hero__tag">SaaS · Shopify</span>
+      <h1 class="project-hero__title">Shoble</h1>
+      <p class="project-hero__tagline">Identify the companies visiting your Shopify store. Real-time event tracking, organization identification, and behavioral scoring — turning anonymous traffic into qualified B2B leads.</p>
+      <div class="project-hero__actions">
+        <a href="https://shoble.io" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Live Product ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Banner ======= -->
+  <div class="project-banner">
+    <div class="container">
+      <img
+        src="../../banner.jpg"
+        alt="Shoble dashboard — company identification and engagement scoring"
+        class="project-banner__img"
+        data-aos="fade-up"
+      >
+    </div>
+  </div>
+
+  <!-- ======= Body ======= -->
+  <main class="project-body">
+    <div class="container">
+      <div class="project-body__grid">
+
+        <!-- Main content -->
+        <div class="project-content__main">
+
+          <section class="project-section" data-aos="fade-up">
+            <h2>Overview</h2>
+            <p>Shoble is a production SaaS product I independently designed, developed, and launched. It integrates with Shopify stores to capture customer events in real time and uses behavioral signals to identify potential business customers.</p>
+            <p>Events are associated with organizations and scored based on their relevance — allowing merchants to discover which companies are actively interested in their products, long before those companies fill out a contact form.</p>
+            <p>I built the entire product independently: initial idea, system architecture, application development, data processing pipelines, third-party integrations, and production deployment.</p>
+          </section>
+
+          <section class="project-section" data-aos="fade-up">
+            <h2>Key Features</h2>
+            <ul class="project-feature-list">
+              <li>Real-time customer event tracking via Shopify integration</li>
+              <li>Automatic organization and company identification from visitor signals</li>
+              <li>Behavioral event scoring and lead ranking</li>
+              <li>Product interest tracking across store pages</li>
+              <li>Company and network data enrichment</li>
+              <li>B2B lead analytics and prioritization dashboard</li>
+              <li>Shopify Admin app integration</li>
+              <li>Production SaaS infrastructure with multi-tenant data isolation</li>
+            </ul>
+          </section>
+
+          <section class="project-section" data-aos="fade-up">
+            <h2>Technical Highlights</h2>
+            <div class="project-decision">
+              <h4>Event pipeline</h4>
+              <p>Customer events are ingested and processed asynchronously to keep store performance unaffected. Scoring runs against enriched organization profiles to surface the highest-intent leads.</p>
+            </div>
+            <div class="project-decision">
+              <h4>Multi-tenant architecture</h4>
+              <p>Each merchant's data is fully isolated. The platform handles per-store configuration, billing, and event volumes independently — built to scale across many concurrent stores.</p>
+            </div>
+            <div class="project-decision">
+              <h4>Shopify platform integration</h4>
+              <p>Built on Shopify's official APIs and embedded Admin app model. Follows Shopify's authentication flow and app review requirements to pass App Store submission.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="project-sidebar" data-aos="fade-left">
+
+          <div class="project-meta-card">
+            <p class="project-meta-card__title">Project info</p>
+            <dl>
+              <div class="project-meta-row">
+                <dt>Type</dt>
+                <dd>Independent SaaS product</dd>
+              </div>
+              <div class="project-meta-row">
+                <dt>Status</dt>
+                <dd>Live</dd>
+              </div>
+              <div class="project-meta-row">
+                <dt>Launched</dt>
+                <dd>August 2026</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="project-meta-card">
+            <p class="project-meta-card__title">Tech Stack</p>
+            <div class="project-meta-tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Shopify APIs</span>
+              <span class="tag">SaaS</span>
+            </div>
+          </div>
+
+          <div>
+            <a href="https://shoble.io" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+              <span>shoble.io</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <div id="impressum" class="impressum">
+        <h4 class="impressum__heading">Impressum</h4>
+        <p class="impressum__text" lang="de">
+          Angaben gem. § 5 TMG: Konrad Schewe, Karlsruhe, Germany<br>
+          E-Mail: <a href="mailto:konrad.schewe@outlook.de">konrad.schewe@outlook.de</a>
+        </p>
+      </div>
+      <p class="footer__copy">&copy; <span id="year"></span> Konrad Schewe</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="../../main.js" defer></script>
+
+</body>
+</html>
